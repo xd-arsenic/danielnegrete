@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mexico City trip</title>
+<meta name="claude:search" content="Clean mobile trip page for five nights in Mexico City, Dec 31 to Jan 5. A card for every stop on a day-by-day timeline, with photos and map links, and a short to-book list. White background, soft gray cards. Also a travel itinerary or trip planner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout: a single white column (max 680px). Title and a trip card on top, then a date rail with a soft gray photo card per stop,
+     then plain list sections. One accent (the red used for buttons and "today"); everything else is ink and gray. Light only, by choice. */
+  --bg:#ffffff;
+  --ink:#222222;
+  --muted:#6a6a6a;
+  --line:#dddddd;
+  --soft:#f7f7f7;
+  --soft-2:#f2f2f2;
+  --accent:#ff385c;
+  --accent-dark:#e00b41;
+  --amber:#e8a000;
+  --green:#008a05;
+  --font:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--font);-webkit-text-size-adjust:100%}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px 72px}
+h1,h2,h3{margin:0;font-family:var(--font);text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:8px}
+[hidden]{display:none!important}
+.sr{position:absolute;left:-9999px}
+
+/* ---------- top ---------- */
+.top{padding:20px 0 20px}
+h1{font-size:2rem;line-height:1.2;font-weight:600;letter-spacing:-.02em}
+.dates{color:var(--muted);margin-top:4px}
+.banner{position:relative;isolation:isolate;overflow:hidden;border-radius:20px;min-height:230px;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:#3a3a3a}
+.banner .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;z-index:-2}
+.banner::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.55);z-index:-1}
+.banner .dates{color:#fff;margin-top:4px}
+.trip-card{margin-top:20px;background:#fff;border-radius:20px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 4px 12px rgba(0,0,0,.08);padding:18px}
+.chip{display:inline-block;background:var(--soft-2);border-radius:999px;padding:3px 12px;font-size:.82rem;font-weight:600}
+.split{display:grid;grid-template-columns:1fr 1px 1fr;background:var(--soft);border-radius:12px;margin-top:14px}
+.split>div{padding:14px 16px;display:grid;gap:1px;font-size:.92rem;color:var(--muted)}
+.split b{color:var(--ink);font-weight:600;font-size:.95rem;margin-bottom:2px}
+.split .vl{background:var(--line);padding:0;margin:12px 0}
+.split .r{text-align:right}
+
+/* ---------- jump bar ---------- */
+nav.jump{position:sticky;top:0;z-index:6;background:var(--bg);margin:0 -20px;padding:12px 20px;border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+nav.jump::-webkit-scrollbar{display:none}
+nav.jump button{flex:0 0 auto;font-size:.88rem;font-weight:500;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer;position:relative}
+nav.jump button:hover{border-color:var(--ink)}
+nav.jump button[aria-current="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:600}
+nav.jump button.today::after{content:"";position:absolute;top:-3px;right:-1px;width:9px;height:9px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
+nav.jump .gap{flex:0 0 1px;background:var(--line);margin:4px 4px}
+
+/* ---------- buttons, tags ---------- */
+.btn{font-size:.95rem;font-weight:600;padding:11px 20px;border-radius:8px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-block;line-height:1.2;text-align:center}
+.btn:hover{background:var(--soft)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+.btn.gray{background:var(--soft-2);border-color:var(--soft-2)}
+.btn.gray:hover{background:var(--line);border-color:var(--line)}
+.btn.small{padding:7px 14px;font-size:.85rem;border-radius:8px}
+.btn.danger{color:#c13515;border-color:#c13515}
+.btn[disabled]{opacity:.5;cursor:default}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:600;line-height:1.3;padding:3px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);white-space:nowrap}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c,var(--ink));flex:none}
+.tag.book{--c:var(--accent)}
+.tag.confirm{--c:var(--amber)}
+.tag.ok{--c:var(--green)}
+
+/* ---------- sections ---------- */
+section{margin-top:48px}
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+h2.sec{font-size:1.4rem;font-weight:600;letter-spacing:-.01em;line-height:1.25}
+
+/* ---------- days: date rail + gray photo cards ---------- */
+.day{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 14px;margin-top:36px;scroll-margin-top:72px}
+.day:first-child{margin-top:28px}
+.rail{display:flex;flex-direction:column;align-items:center;gap:4px}
+.rail .wd{font-size:.72rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.rail .bubble{width:36px;height:36px;border-radius:50%;background:var(--soft-2);display:grid;place-items:center;font-weight:600;font-size:.95rem;font-variant-numeric:tabular-nums}
+.rail .bubble.today{background:var(--ink);color:#fff}
+.rail .line{flex:1;width:2px;background:var(--line);margin-top:4px;min-height:24px}
+.day-title{display:flex;gap:10px;align-items:center;flex-wrap:wrap;min-height:36px;padding-top:15px}
+.day-title h2{font-size:1.25rem;font-weight:600;line-height:1.25;letter-spacing:-.01em}
+.today-chip{background:var(--accent);color:#fff;border-radius:999px;font-size:.72rem;font-weight:700;padding:2px 9px}
+ol.evs{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:12px}
+.ev{background:var(--soft);border-radius:16px;padding:8px;display:grid;gap:10px}
+.ph{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:12px;background:var(--soft-2)}
+.ev .body{padding:0 8px 8px}
+.ev .body:first-child{padding-top:8px}
+.ev .t{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.ev h3{font-size:1.05rem;font-weight:600;line-height:1.3}
+.ev p.sub{margin-top:1px;font-size:.92rem;color:var(--muted)}
+.ev .row{display:flex;gap:8px 10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.flag{margin-top:8px;font-size:.85rem;font-weight:500}
+.maplink{font-size:.82rem;font-weight:600;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 10px}
+.maplink:hover{border-color:var(--ink)}
+
+/* ---------- to book (list rows) ---------- */
+ul.book{list-style:none;margin:0;padding:0}
+ul.book li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+ul.book li:last-child{border-bottom:1px solid var(--line)}
+ul.book li.noimg{grid-template-columns:minmax(0,1fr)}
+ul.book img{width:64px;height:64px;object-fit:cover;border-radius:12px;display:block;background:var(--soft-2)}
+ul.book h3{font-size:1rem;font-weight:600;line-height:1.3}
+ul.book .when{color:var(--muted);font-size:.9rem}
+ul.book .row{display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.tel{font-size:.85rem;font-weight:600;font-variant-numeric:tabular-nums}
+
+@media (min-width:560px){
+  .ph{aspect-ratio:2/1}
+}
+@media (max-width:480px){
+  .day{grid-template-columns:40px minmax(0,1fr);gap:0 12px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .btn,nav.jump button,.maplink{transition:background-color .15s,border-color .15s}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="banner">
+    <img class="bg" src="img/hero.jpg" alt="" width="1400" height="933">
+    <h1>Mexico City</h1>
+    <p class="dates">Thu, Dec 31 – Tue, Jan 5</p>
+  </div>
+  <div class="trip-card">
+    <span class="chip" id="countdown">Dec 31 to Jan 5</span>
+    <div class="split">
+      <div><b>Land</b><span>Thu, Dec 31</span><span>9:10 am</span></div>
+      <div class="vl" aria-hidden="true"></div>
+      <div class="r"><b>Fly home</b><span>Tue, Jan 5</span><span>Afternoon</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="jump" id="jump" aria-label="Jump to"></nav>
+
+<main>
+  <h2 class="sr">Day by day</h2>
+  <div id="days"></div>
+
+  <section id="to-book" aria-labelledby="book-h">
+    <div class="sec-head"><h2 class="sec" id="book-h">To book</h2></div>
+    <ul class="book" id="book-list"></ul>
+  </section>
+
+</main>
+
+</div>
+
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const el = (tag, props = {}, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (v == null || v === false) continue;
+    if (k === 'class') n.className = v;
+    else if (k === 'text') n.textContent = v;
+    else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+    else n.setAttribute(k, v === true ? '' : String(v));
+  }
+  for (const kid of kids.flat()) if (kid != null && kid !== false) n.append(kid);
+  return n;
+};
+const mapUrl = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+
+/* ================= itinerary content ================= */
+const TAGS = {
+  reserve: ['book', 'Reserve'], tickets: ['book', 'Tickets online'], call: ['book', 'Call ahead'],
+  confirm: ['confirm', 'To confirm'], pick: ['confirm', 'Pick a spot'], hours: ['confirm', 'Check hours'], access: ['confirm', 'Check access']
+};
+const TO_BOOK = new Set(['reserve', 'tickets', 'call', 'confirm']);
+const DAYS = [
+  { id: 'day-dec31', date: '2026-12-31', dow: 'Thu', num: '31', pill: 'Dec 31', title: "New Year's Eve",
+    stops: [
+      { t: '9:10', h: 'Land', s: 'Mexico City airport' },
+      { t: 'After landing', h: 'Drop off luggage', s: 'Condesa' },
+      { img: 'bobo', t: '11:30', h: 'Brunch at Bobo', s: 'Bobo Café · Jalapa 111, Roma Norte', tags: ['hours'], map: 'Bobo Café Jalapa 111 Roma Norte Ciudad de México' },
+      { t: '~13:00', h: 'Museo Tovar de Teresa', s: 'Casa Museo · Valladolid 52, Roma · Free entry', tags: ['hours'], map: 'Casa Museo Guillermo Tovar de Teresa Valladolid 52 Roma Norte Ciudad de México' },
+      { t: '~14:00', h: 'Parroquia de la Sagrada Familia', s: 'Church · Puebla 144, Roma Norte', tags: ['hours'], map: 'Parroquia de la Sagrada Familia Puebla 144 Roma Norte Ciudad de México' },
+      { t: '16:00', h: 'Pick up luggage and check in', s: 'Airbnb' },
+      { t: 'Evening', h: "New Year's Eve dinner", s: 'Spot not picked yet · ideally with a view of the fireworks', tags: ['pick'] },
+      { img: 'newyears', t: 'Midnight', h: 'Countdown' }
+    ] },
+  { id: 'day-jan1', date: '2027-01-01', dow: 'Fri', num: '1', pill: 'Jan 1', title: 'Frida and Coyoacán',
+    stops: [
+      { img: 'casaazul', t: '~12:00', h: 'Museo Frida Kahlo', s: 'Casa Azul · Coyoacán', tags: ['tickets'], map: 'Museo Frida Kahlo Coyoacán Ciudad de México' },
+      { img: 'coyo', t: 'Afternoon', h: 'Coyoacán', s: 'Jardín Centenario', map: 'Jardín Centenario Coyoacán Ciudad de México' }
+    ] },
+  { id: 'day-jan2', date: '2027-01-02', dow: 'Sat', num: '2', pill: 'Jan 2', title: 'Teotihuacán',
+    stops: [
+      { img: 'pyr', t: 'Morning', h: 'Hot air balloon', s: 'Teotihuacán pyramids · Entry MX$210', tags: ['reserve', 'access'], map: 'Zona Arqueológica de Teotihuacán' },
+      { img: 'gruta', t: 'Lunch', h: 'La Gruta', s: 'Restaurant in a cave', tags: ['call'], map: 'La Gruta restaurante Teotihuacán' },
+      { t: 'Afternoon', h: 'Back to the Airbnb to rest' },
+      { t: 'Night', h: 'Bombay', s: 'Club · Roma Norte · optional', map: 'Bombay Club Álvaro Obregón 291 Roma Norte Ciudad de México' }
+    ] },
+  { id: 'day-jan3', date: '2027-01-03', dow: 'Sun', num: '3', pill: 'Jan 3', title: 'Chapultepec',
+    stops: [
+      { img: 'lago', t: '~9:30', h: 'Lago Algo', s: 'Breakfast · Lago Mayor', tags: ['reserve'], map: 'LagoAlgo Lago Mayor Bosque de Chapultepec Ciudad de México' },
+      { img: 'castle', t: '~11:30', h: 'Castillo de Chapultepec', s: 'Museo Nacional de Historia', map: 'Castillo de Chapultepec Ciudad de México' },
+      { img: 'zoo', t: 'Afternoon', h: 'Chapultepec Zoo', s: 'Free entry', map: 'Zoológico de Chapultepec Ciudad de México' },
+    ] },
+  { id: 'day-jan4', date: '2027-01-04', dow: 'Mon', num: '4', pill: 'Jan 4', title: 'Centro',
+    stops: [
+      { img: 'simi', t: '~9:00', h: 'SimiCasa', s: 'Breakfast · Río Neva 17', tags: ['reserve', 'hours'], note: 'Reservations not available yet', map: 'SimiCasa Museo del Dr. Simi Río Neva 17 Ciudad de México' },
+      { img: 'vasc', t: 'Late morning', h: 'Biblioteca Vasconcelos', s: 'Free · Buenavista', tags: ['hours'], map: 'Biblioteca Vasconcelos Ciudad de México' },
+      { t: 'Afternoon', h: 'Basílica de Guadalupe', s: 'Free entry · Villa de Guadalupe', tags: ['hours'], map: 'Basílica de Santa María de Guadalupe Plaza de las Américas 1 Villa de Guadalupe Ciudad de México' }
+    ] },
+  { id: 'day-jan5', date: '2027-01-05', dow: 'Tue', num: '5', pill: 'Jan 5', title: 'Fly home',
+    stops: [
+      { t: 'Morning', h: 'Cuina bakery', s: 'Tabasco 46 · Roma Norte', map: 'Cuina Tabasco 46 Roma Norte Ciudad de México' },
+      { t: '3 hours before', h: 'Airport', s: 'Leave early' }
+    ] }
+];
+
+function tagEl(key) { const [c, label] = TAGS[key]; return el('span', { class: 'tag ' + c, text: label }); }
+const photo = (name, cls) => !name ? null : el('img', { class: cls || 'ph', src: 'img/' + name + '.jpg', alt: '', loading: 'lazy', width: '800', height: '500' });
+
+/* today in Mexico City, as YYYY-MM-DD */
+const todayMX = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Mexico_City' }).format(new Date());
+
+function renderDays() {
+  const box = $('#days');
+  DAYS.forEach(day => {
+    const isToday = day.date === todayMX;
+    box.append(el('section', { class: 'day', id: day.id, 'aria-labelledby': day.id + '-h' },
+      el('div', { class: 'rail' },
+        el('span', { class: 'wd', text: day.dow }),
+        el('span', { class: 'bubble' + (isToday ? ' today' : ''), text: day.num }),
+        el('span', { class: 'line' })),
+      el('div', {},
+        el('div', { class: 'day-title' }, el('h2', { id: day.id + '-h', text: day.title }), isToday ? el('span', { class: 'today-chip', text: 'Today' }) : null),
+        el('ol', { class: 'evs' }, day.stops.map(s => el('li', { class: 'ev' },
+          photo(s.img),
+          el('div', { class: 'body' },
+            el('div', { class: 't', text: s.t }),
+            el('h3', { text: s.h }),
+            s.s ? el('p', { class: 'sub', text: s.s }) : null,
+            (s.tags || s.map) ? el('div', { class: 'row' },
+              (s.tags || []).map(tagEl),
+              s.map ? el('a', { class: 'maplink', href: mapUrl(s.map), target: '_blank', rel: 'noopener', text: 'Map' }) : null) : null,
+            s.note ? el('p', { class: 'flag', text: s.note }) : null)))))));
+  });
+}
+function renderBook() {
+  const rows = [];
+  DAYS.forEach(day => day.stops.forEach(s => {
+    const tag = (s.tags || []).find(t => TO_BOOK.has(t));
+    if (tag) rows.push({ day, s, tag });
+  }));
+  $('#book-list').append(...rows.map(({ day, s, tag }) => el('li', { class: s.img ? '' : 'noimg' },
+    photo(s.img, ''),
+    el('div', {},
+      el('h3', { text: s.h }),
+      el('p', { class: 'when', text: day.pill + ' · ' + s.t }),
+      el('div', { class: 'row' }, tagEl(tag),
+        s.phone ? el('a', { class: 'tel', href: 'tel:' + s.phone.replace(/[^+\d]/g, ''), text: s.phone }) : null),
+      s.note ? el('p', { class: 'flag', text: s.note }) : null))));
+}
+/* jump bar + scrollspy + countdown */
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function renderJump() {
+  const nav = $('#jump');
+  const items = [...DAYS.map(d => ({ t: d.id, l: d.pill, today: d.date === todayMX })), { gap: true },
+    { t: 'to-book', l: 'To book' }];
+  items.forEach(i => nav.append(i.gap ? el('span', { class: 'gap' }) :
+    el('button', { type: 'button', 'data-target': i.t, class: i.today ? 'today' : '', text: i.l, onclick: () => document.getElementById(i.t)?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }) })));
+  const btns = [...nav.querySelectorAll('button')];
+  const set = id => btns.forEach(b => { const on = b.dataset.target === id; if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); if (on && nav.scrollWidth > nav.clientWidth) { const x = b.offsetLeft - nav.clientWidth / 2 + b.offsetWidth / 2; nav.scrollTo({ left: x, behavior: 'auto' }); } });
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) set(e.target.id); }, { rootMargin: '-30% 0px -60% 0px' });
+    [...DAYS.map(d => d.id), 'to-book'].forEach(id => { const n = document.getElementById(id); if (n) io.observe(n); });
+  }
+}
+function renderCountdown() {
+  const LAND = Date.parse('2026-12-31T09:10:00-06:00');
+  const HOME = Date.parse('2027-01-05T23:59:00-06:00');
+  const now = Date.now();
+  const c = $('#countdown');
+  if (now < LAND) { const d = Math.ceil((LAND - now) / 864e5); c.textContent = d === 1 ? 'In 1 day' : 'In ' + d + ' days'; }
+  else if (now <= HOME) { const i = DAYS.findIndex(d => d.date === todayMX); c.textContent = i >= 0 ? 'Day ' + (i + 1) + ' of ' + DAYS.length : "We're there"; }
+  else c.textContent = 'Home again';
+}
+
+renderDays(); renderBook(); renderJump(); renderCountdown();
+})();
+</script>
+</body>
+</html>

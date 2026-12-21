@@ -199,30 +199,33 @@ const DAYS = [
       { t: 'Evening', h: "New Year's Eve dinner", s: 'Spot not picked yet · ideally with a view of the fireworks', tags: ['pick'] },
       { img: 'newyears', t: 'Midnight', h: 'Countdown' }
     ] },
-  { id: 'day-jan1', date: '2027-01-01', dow: 'Fri', num: '1', pill: 'Jan 1', title: 'SimiCasa and the Basílica',
+  { id: 'day-jan1', date: '2027-01-01', dow: 'Fri', num: '1', pill: 'Jan 1', title: 'Basílica and Xochimilco',
     stops: [
       { img: 'simi', t: '~9:00', h: 'SimiCasa', s: 'Breakfast · Río Neva 17', tags: ['reserve'], note: 'Reservations not available yet', map: 'SimiCasa Museo del Dr. Simi Río Neva 17 Ciudad de México' },
-      { img: 'vasc', t: 'Late morning', h: 'Biblioteca Vasconcelos', s: 'Buenavista', map: 'Biblioteca Vasconcelos Ciudad de México' },
-      { img: 'basilica', t: 'Afternoon', h: 'Basílica de Guadalupe', s: 'Villa de Guadalupe', map: 'Basílica de Santa María de Guadalupe Plaza de las Américas 1 Villa de Guadalupe Ciudad de México' }
+      { img: 'basilica', t: 'Afternoon', h: 'Basílica de Guadalupe', s: 'Villa de Guadalupe', map: 'Basílica de Santa María de Guadalupe Plaza de las Américas 1 Villa de Guadalupe Ciudad de México' },
+      { img: 'xoch', t: 'Late afternoon', h: 'Xochimilco', s: 'Trajinera ride', map: 'Xochimilco Ciudad de México' }
     ] },
   { id: 'day-jan2', date: '2027-01-02', dow: 'Sat', num: '2', pill: 'Jan 2', title: 'Chapultepec',
     stops: [
       { img: 'lago', t: '~9:30', h: 'Lago Algo', s: 'Breakfast · Lago Mayor', tags: ['reserve'], map: 'LagoAlgo Lago Mayor Bosque de Chapultepec Ciudad de México' },
       { img: 'castle', t: '~11:30', h: 'Castillo de Chapultepec', s: 'Museo Nacional de Historia', map: 'Castillo de Chapultepec Ciudad de México' },
       { img: 'zoo', t: 'Afternoon', h: 'Chapultepec Zoo', map: 'Zoológico de Chapultepec Ciudad de México' },
+      { img: 'belleza', t: 'Dinner', h: 'La Bellezza', s: 'Italian · Praga 14, Juárez', map: 'La Bellezza Praga 14 Juárez Ciudad de México' }
     ] },
-  { id: 'day-jan3', date: '2027-01-03', dow: 'Sun', num: '3', pill: 'Jan 3', title: 'Frida and Coyoacán',
+  { id: 'day-jan3', date: '2027-01-03', dow: 'Sun', num: '3', pill: 'Jan 3', title: 'Coyoacán',
     stops: [
-      { t: 'Morning', h: 'Aurelia', s: 'Breakfast · Av. Francisco Sosa 202, Coyoacán', map: 'Aurelia Av. Francisco Sosa 202 Santa Catarina Coyoacán Ciudad de México' },
-      { img: 'casaazul', t: '~12:00', h: 'Museo Frida Kahlo', s: 'Casa Azul · Coyoacán', tags: ['tickets'], map: 'Museo Frida Kahlo Coyoacán Ciudad de México' },
-      { img: 'coyo', t: 'Afternoon', h: 'Coyoacán', s: 'Jardín Centenario', map: 'Jardín Centenario Coyoacán Ciudad de México' },
-      { img: 'xoch', t: 'Late afternoon', h: 'Xochimilco', s: 'Trajinera ride', map: 'Xochimilco Ciudad de México' }
+      { img: 'hacienda', t: 'Morning', h: 'Hacienda de Cortés', s: 'Restaurant · Fernández Leal 70, Coyoacán', map: 'Hacienda de Cortés Fernández Leal 70 La Concepción Coyoacán Ciudad de México' },
+      { img: 'cultura', t: 'Late morning', h: 'Casa de Cultura Jesús Reyes Heroles', s: 'Cultural center · Av. Francisco Sosa 202, Coyoacán', map: 'Casa de Cultura Jesús Reyes Heroles Av. Francisco Sosa 202 Coyoacán Ciudad de México' },
+      { img: 'casakahlo', h: 'Museo Casa Kahlo', s: 'Museum · Aguayo 54, Coyoacán', map: 'Museo Casa Kahlo Aguayo 54 Del Carmen Coyoacán Ciudad de México' },
+      { img: 'ohira', t: 'Afternoon', h: 'Parque Masayoshi Ohira', s: 'Japanese garden · Country Club, Coyoacán', map: 'Parque Masayoshi Ohira Coyoacán Ciudad de México' },
+      { img: 'sanjuan', t: 'Afternoon', h: 'Parroquia de San Juan Bautista', s: 'Church · Plaza Hidalgo, Coyoacán', map: 'Parroquia de San Juan Bautista Plaza Hidalgo Coyoacán Ciudad de México' }
     ] },
   { id: 'day-jan4', date: '2027-01-04', dow: 'Mon', num: '4', pill: 'Jan 4', title: 'Teotihuacán',
     stops: [
       { img: 'pyr', t: 'Morning', h: 'Hot air balloon', s: 'Teotihuacán pyramids', tags: ['reserve', 'access'], map: 'Zona Arqueológica de Teotihuacán' },
       { img: 'gruta', t: 'Lunch', h: 'La Gruta', s: 'Restaurant in a cave', tags: ['call'], map: 'La Gruta restaurante Teotihuacán' },
-      { t: 'Afternoon', h: 'Back to the Airbnb to rest' }
+      { t: 'Afternoon', h: 'Back to the Airbnb to rest' },
+      { img: 'vasc', t: 'Late afternoon', h: 'Biblioteca Vasconcelos', s: 'Buenavista', map: 'Biblioteca Vasconcelos Ciudad de México' }
     ] },
   { id: 'day-jan5', date: '2027-01-05', dow: 'Tue', num: '5', pill: 'Jan 5', title: 'Fly home',
     stops: [
@@ -251,7 +254,7 @@ function renderDays() {
         el('ol', { class: 'evs' }, day.stops.map(s => el('li', { class: 'ev' },
           photo(s.img),
           el('div', { class: 'body' },
-            el('div', { class: 't', text: s.t }),
+            s.t ? el('div', { class: 't', text: s.t }) : null,
             el('h3', { text: s.h }),
             s.s ? el('p', { class: 'sub', text: s.s }) : null,
             (s.tags || s.map) ? el('div', { class: 'row' },
@@ -270,7 +273,7 @@ function renderBook() {
     photo(s.img, ''),
     el('div', {},
       el('h3', { text: s.h }),
-      el('p', { class: 'when', text: day.pill + ' · ' + s.t }),
+      el('p', { class: 'when', text: day.pill + (s.t ? ' · ' + s.t : '') }),
       el('div', { class: 'row' }, tagEl(tag),
         s.phone ? el('a', { class: 'tel', href: 'tel:' + s.phone.replace(/[^+\d]/g, ''), text: s.phone }) : null),
       s.note ? el('p', { class: 'flag', text: s.note }) : null))));

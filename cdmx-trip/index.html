@@ -193,39 +193,40 @@ const DAYS = [
       { t: '9:10', h: 'Land', s: 'Mexico City airport' },
       { t: 'After landing', h: 'Drop off luggage', s: 'Condesa' },
       { img: 'bobo', t: '11:30', h: 'Brunch at Bobo', s: 'Bobo Café · Jalapa 111, Roma Norte', map: 'Bobo Café Jalapa 111 Roma Norte Ciudad de México' },
-      { img: 'tovar', t: '~13:00', h: 'Museo Tovar de Teresa', s: 'Casa Museo · Valladolid 52, Roma · Free entry', map: 'Casa Museo Guillermo Tovar de Teresa Valladolid 52 Roma Norte Ciudad de México' },
-      { t: '~14:00', h: 'Parroquia de la Sagrada Familia', s: 'Church · Puebla 144, Roma Norte', map: 'Parroquia de la Sagrada Familia Puebla 144 Roma Norte Ciudad de México' },
+      { img: 'tovar', t: '~13:00', h: 'Museo Tovar de Teresa', s: 'Casa Museo · Valladolid 52, Roma', map: 'Casa Museo Guillermo Tovar de Teresa Valladolid 52 Roma Norte Ciudad de México' },
+      { img: 'parroquia', t: '~14:00', h: 'Parroquia de la Sagrada Familia', s: 'Church · Puebla 144, Roma Norte', map: 'Parroquia de la Sagrada Familia Puebla 144 Roma Norte Ciudad de México' },
       { t: '16:00', h: 'Pick up luggage and check in', s: 'Airbnb' },
       { t: 'Evening', h: "New Year's Eve dinner", s: 'Spot not picked yet · ideally with a view of the fireworks', tags: ['pick'] },
       { img: 'newyears', t: 'Midnight', h: 'Countdown' }
     ] },
-  { id: 'day-jan1', date: '2027-01-01', dow: 'Fri', num: '1', pill: 'Jan 1', title: 'Frida and Coyoacán',
+  { id: 'day-jan1', date: '2027-01-01', dow: 'Fri', num: '1', pill: 'Jan 1', title: 'SimiCasa and the Basílica',
     stops: [
-      { img: 'casaazul', t: '~12:00', h: 'Museo Frida Kahlo', s: 'Casa Azul · Coyoacán', tags: ['tickets'], map: 'Museo Frida Kahlo Coyoacán Ciudad de México' },
-      { img: 'coyo', t: 'Afternoon', h: 'Coyoacán', s: 'Jardín Centenario', map: 'Jardín Centenario Coyoacán Ciudad de México' }
+      { img: 'simi', t: '~9:00', h: 'SimiCasa', s: 'Breakfast · Río Neva 17', tags: ['reserve'], note: 'Reservations not available yet', map: 'SimiCasa Museo del Dr. Simi Río Neva 17 Ciudad de México' },
+      { img: 'vasc', t: 'Late morning', h: 'Biblioteca Vasconcelos', s: 'Buenavista', map: 'Biblioteca Vasconcelos Ciudad de México' },
+      { img: 'basilica', t: 'Afternoon', h: 'Basílica de Guadalupe', s: 'Villa de Guadalupe', map: 'Basílica de Santa María de Guadalupe Plaza de las Américas 1 Villa de Guadalupe Ciudad de México' }
     ] },
-  { id: 'day-jan2', date: '2027-01-02', dow: 'Sat', num: '2', pill: 'Jan 2', title: 'Teotihuacán',
-    stops: [
-      { img: 'pyr', t: 'Morning', h: 'Hot air balloon', s: 'Teotihuacán pyramids · Entry MX$210', tags: ['reserve', 'access'], map: 'Zona Arqueológica de Teotihuacán' },
-      { img: 'gruta', t: 'Lunch', h: 'La Gruta', s: 'Restaurant in a cave', tags: ['call'], map: 'La Gruta restaurante Teotihuacán' },
-      { t: 'Afternoon', h: 'Back to the Airbnb to rest' },
-      { t: 'Night', h: 'Bombay', s: 'Club · Roma Norte · optional', map: 'Bombay Club Álvaro Obregón 291 Roma Norte Ciudad de México' }
-    ] },
-  { id: 'day-jan3', date: '2027-01-03', dow: 'Sun', num: '3', pill: 'Jan 3', title: 'Chapultepec',
+  { id: 'day-jan2', date: '2027-01-02', dow: 'Sat', num: '2', pill: 'Jan 2', title: 'Chapultepec',
     stops: [
       { img: 'lago', t: '~9:30', h: 'Lago Algo', s: 'Breakfast · Lago Mayor', tags: ['reserve'], map: 'LagoAlgo Lago Mayor Bosque de Chapultepec Ciudad de México' },
       { img: 'castle', t: '~11:30', h: 'Castillo de Chapultepec', s: 'Museo Nacional de Historia', map: 'Castillo de Chapultepec Ciudad de México' },
-      { img: 'zoo', t: 'Afternoon', h: 'Chapultepec Zoo', s: 'Free entry', map: 'Zoológico de Chapultepec Ciudad de México' },
+      { img: 'zoo', t: 'Afternoon', h: 'Chapultepec Zoo', map: 'Zoológico de Chapultepec Ciudad de México' },
     ] },
-  { id: 'day-jan4', date: '2027-01-04', dow: 'Mon', num: '4', pill: 'Jan 4', title: 'Centro',
+  { id: 'day-jan3', date: '2027-01-03', dow: 'Sun', num: '3', pill: 'Jan 3', title: 'Frida and Coyoacán',
     stops: [
-      { img: 'simi', t: '~9:00', h: 'SimiCasa', s: 'Breakfast · Río Neva 17', tags: ['reserve'], note: 'Reservations not available yet', map: 'SimiCasa Museo del Dr. Simi Río Neva 17 Ciudad de México' },
-      { img: 'vasc', t: 'Late morning', h: 'Biblioteca Vasconcelos', s: 'Free · Buenavista', map: 'Biblioteca Vasconcelos Ciudad de México' },
-      { img: 'basilica', t: 'Afternoon', h: 'Basílica de Guadalupe', s: 'Free entry · Villa de Guadalupe', map: 'Basílica de Santa María de Guadalupe Plaza de las Américas 1 Villa de Guadalupe Ciudad de México' }
+      { t: 'Morning', h: 'Aurelia', s: 'Breakfast · Av. Francisco Sosa 202, Coyoacán', map: 'Aurelia Av. Francisco Sosa 202 Santa Catarina Coyoacán Ciudad de México' },
+      { img: 'casaazul', t: '~12:00', h: 'Museo Frida Kahlo', s: 'Casa Azul · Coyoacán', tags: ['tickets'], map: 'Museo Frida Kahlo Coyoacán Ciudad de México' },
+      { img: 'coyo', t: 'Afternoon', h: 'Coyoacán', s: 'Jardín Centenario', map: 'Jardín Centenario Coyoacán Ciudad de México' },
+      { img: 'xoch', t: 'Late afternoon', h: 'Xochimilco', s: 'Trajinera ride', map: 'Xochimilco Ciudad de México' }
+    ] },
+  { id: 'day-jan4', date: '2027-01-04', dow: 'Mon', num: '4', pill: 'Jan 4', title: 'Teotihuacán',
+    stops: [
+      { img: 'pyr', t: 'Morning', h: 'Hot air balloon', s: 'Teotihuacán pyramids', tags: ['reserve', 'access'], map: 'Zona Arqueológica de Teotihuacán' },
+      { img: 'gruta', t: 'Lunch', h: 'La Gruta', s: 'Restaurant in a cave', tags: ['call'], map: 'La Gruta restaurante Teotihuacán' },
+      { t: 'Afternoon', h: 'Back to the Airbnb to rest' }
     ] },
   { id: 'day-jan5', date: '2027-01-05', dow: 'Tue', num: '5', pill: 'Jan 5', title: 'Fly home',
     stops: [
-      { t: 'Morning', h: 'Cuina bakery', s: 'Tabasco 46 · Roma Norte', map: 'Cuina Tabasco 46 Roma Norte Ciudad de México' },
+      { img: 'cuina', t: 'Morning', h: 'Cuina bakery', s: 'Tabasco 46 · Roma Norte', map: 'Cuina Tabasco 46 Roma Norte Ciudad de México' },
       { t: '3 hours before', h: 'Airport', s: 'Leave early' }
     ] }
 ];

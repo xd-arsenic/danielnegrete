@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mexico City trip</title>
-<meta name="claude:search" content="Clean mobile trip page for five nights in Mexico City, Dec 31 to Jan 5. A card for every stop on a day-by-day timeline, with photos and map links, and a short to-book list. White background, soft gray cards. Also a travel itinerary or trip planner.">
+<meta name="claude:search" content="Clean mobile trip page for five nights in Mexico City, Dec 31 to Jan 5. A card for every stop on a day-by-day timeline, with photos and map links, a Food list to pick from any day, and a short to-book list. White background, soft gray cards. Also a travel itinerary or trip planner.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -107,6 +107,16 @@ ol.evs{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:12px}
 .maplink{font-size:.82rem;font-weight:600;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 10px}
 .maplink:hover{border-color:var(--ink)}
 
+/* ---------- food: two per row ---------- */
+ol.food{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ol.food .ev{padding:6px;gap:8px;align-content:start}
+ol.food .ph{aspect-ratio:16/10;border-radius:10px}
+ol.food .ev .body{padding:0 6px 6px}
+ol.food .ev .body:first-child{padding-top:6px}
+ol.food h3{font-size:.95rem}
+ol.food p.sub{font-size:.8rem}
+ol.food .row{margin-top:8px}
+
 /* ---------- to book (list rows) ---------- */
 ul.book{list-style:none;margin:0;padding:0}
 ul.book li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
@@ -154,6 +164,11 @@ ul.book .row{display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;margin-
   <h2 class="sr">Day by day</h2>
   <div id="days"></div>
 
+  <section id="food" aria-labelledby="food-h">
+    <div class="sec-head"><h2 class="sec" id="food-h">Other food spots</h2></div>
+    <ol class="evs food" id="food-list"></ol>
+  </section>
+
   <section id="to-book" aria-labelledby="book-h">
     <div class="sec-head"><h2 class="sec" id="book-h">To book</h2></div>
     <ul class="book" id="book-list"></ul>
@@ -190,20 +205,22 @@ const TO_BOOK = new Set(['reserve', 'tickets', 'call', 'confirm']);
 const DAYS = [
   { id: 'day-dec31', date: '2026-12-31', dow: 'Thu', num: '31', pill: 'Dec 31', title: "New Year's Eve",
     stops: [
-      { t: '9:10', h: 'Land', s: 'Mexico City airport' },
+      { t: '9:10 am', h: 'Land', s: 'Mexico City airport' },
       { t: 'After landing', h: 'Drop off luggage', s: 'Condesa' },
-      { img: 'bobo', t: '11:30', h: 'Brunch at Bobo', s: 'Bobo Café · Jalapa 111, Roma Norte', map: 'Bobo Café Jalapa 111 Roma Norte Ciudad de México' },
-      { img: 'tovar', t: '~13:00', h: 'Museo Tovar de Teresa', s: 'Casa Museo · Valladolid 52, Roma', map: 'Casa Museo Guillermo Tovar de Teresa Valladolid 52 Roma Norte Ciudad de México' },
-      { img: 'parroquia', t: '~14:00', h: 'Parroquia de la Sagrada Familia', s: 'Church · Puebla 144, Roma Norte', map: 'Parroquia de la Sagrada Familia Puebla 144 Roma Norte Ciudad de México' },
-      { t: '16:00', h: 'Pick up luggage and check in', s: 'Airbnb' },
+      { img: 'bobo', t: '11:30 am', h: 'Brunch at Bobo', s: 'Bobo Café · Jalapa 111, Roma Norte', map: 'Bobo Café Jalapa 111 Roma Norte Ciudad de México' },
+      { img: 'tovar', t: '~1:00 pm', h: 'Museo Tovar de Teresa', s: 'Casa Museo · Valladolid 52, Roma', map: 'Casa Museo Guillermo Tovar de Teresa Valladolid 52 Roma Norte Ciudad de México' },
+      { img: 'parroquia', t: '~2:00 pm', h: 'Parroquia de la Sagrada Familia', s: 'Church · Puebla 144, Roma Norte', map: 'Parroquia de la Sagrada Familia Puebla 144 Roma Norte Ciudad de México' },
+      { t: '4:00 pm', h: 'Pick up luggage and check in', s: 'Airbnb' },
       { t: 'Evening', h: "New Year's Eve dinner", s: 'Spot not picked yet · ideally with a view of the fireworks', tags: ['pick'] },
       { img: 'newyears', t: 'Midnight', h: 'Countdown' }
     ] },
   { id: 'day-jan1', date: '2027-01-01', dow: 'Fri', num: '1', pill: 'Jan 1', title: 'Basílica and Xochimilco',
     stops: [
-      { img: 'simi', t: '~9:00', h: 'SimiCasa', s: 'Breakfast · Río Neva 17', tags: ['reserve'], note: 'Reservations not available yet', map: 'SimiCasa Museo del Dr. Simi Río Neva 17 Ciudad de México' },
-      { img: 'xoch', t: '~11:00', h: 'Xochimilco', s: 'Trajinera ride', map: 'Xochimilco Ciudad de México' },
-      { img: 'basilica', t: 'Late afternoon', h: 'Basílica de Guadalupe', s: 'Villa de Guadalupe', map: 'Basílica de Santa María de Guadalupe Plaza de las Américas 1 Villa de Guadalupe Ciudad de México' },
+      { img: 'simi', t: '~9:00 am', h: 'SimiCasa', s: 'Breakfast · Río Neva 17', tags: ['reserve'], note: 'Reservations not available yet', map: 'SimiCasa Museo del Dr. Simi Río Neva 17 Ciudad de México' },
+      { img: 'xoch', t: '~12:00 pm', h: 'Xochimilco', s: 'Trajinera ride', map: 'Xochimilco Ciudad de México' },
+      { img: 'newbasilica', t: '~3:00 pm', h: 'Nueva Basílica de Guadalupe', s: 'Modern basilica · Villa de Guadalupe', map: 'Basílica de Santa María de Guadalupe Plaza de las Américas 1 Villa de Guadalupe Ciudad de México' },
+      { img: 'museobasilica', t: '~4:00 pm', h: 'Museo de la Basílica de Guadalupe', s: 'Museum · Plaza Hidalgo 1, Villa de Guadalupe', map: 'Museo de la Basílica de Guadalupe Plaza Hidalgo 1 Villa de Guadalupe Ciudad de México' },
+      { img: 'basilica', t: '~5:00 pm', h: 'Antigua Basílica de Guadalupe', s: 'Old basilica · Villa de Guadalupe', map: 'Antigua Basílica de Guadalupe Villa de Guadalupe Ciudad de México' },
       { t: 'Early evening', h: 'Back to the Airbnb to rest' },
       { img: 'valladolid', t: 'Evening', h: 'Librería Valladolid', s: 'Bar · Tabasco 321, Roma', map: 'Librería Valladolid Tabasco 321 Roma Norte Ciudad de México' },
       { img: 'bombay', t: 'Night', h: 'Bombay', s: 'Club · Roma Norte', map: 'Bombay Club Álvaro Obregón 291 Roma Norte Ciudad de México' },
@@ -211,8 +228,8 @@ const DAYS = [
     ] },
   { id: 'day-jan2', date: '2027-01-02', dow: 'Sat', num: '2', pill: 'Jan 2', title: 'Chapultepec',
     stops: [
-      { img: 'lago', t: '~11:30', h: 'Lago Algo', s: 'Breakfast · Lago Mayor', tags: ['reserve'], map: 'LagoAlgo Lago Mayor Bosque de Chapultepec Ciudad de México' },
-      { img: 'castle', t: '~13:30', h: 'Castillo de Chapultepec', s: 'Museo Nacional de Historia', map: 'Castillo de Chapultepec Ciudad de México' },
+      { img: 'lago', t: '~11:30 am', h: 'Lago Algo', s: 'Breakfast · Lago Mayor', tags: ['reserve'], map: 'LagoAlgo Lago Mayor Bosque de Chapultepec Ciudad de México' },
+      { img: 'castle', t: '~1:30 pm', h: 'Castillo de Chapultepec', s: 'Museo Nacional de Historia', map: 'Castillo de Chapultepec Ciudad de México' },
       { img: 'zoo', t: 'Afternoon', h: 'Chapultepec Zoo', map: 'Zoológico de Chapultepec Ciudad de México' },
       { img: 'belleza', t: 'Dinner', h: 'La Bellezza', s: 'Italian · Praga 14, Juárez', map: 'La Bellezza Praga 14 Juárez Ciudad de México' },
       { img: 'dacopa', t: 'Night', h: 'Dacopa', s: 'Bar · Av. Álvaro Obregón 190', map: 'Dacopa Av. Álvaro Obregón 190 Ciudad de México' }
@@ -227,9 +244,10 @@ const DAYS = [
     ] },
   { id: 'day-jan4', date: '2027-01-04', dow: 'Mon', num: '4', pill: 'Jan 4', title: 'Teotihuacán',
     stops: [
-      { img: 'pyr', t: 'Morning', h: 'Hot air balloon', s: 'Teotihuacán pyramids', tags: ['reserve', 'access'], map: 'Zona Arqueológica de Teotihuacán' },
-      { img: 'gruta', t: 'Lunch', h: 'La Gruta', s: 'Restaurant in a cave', tags: ['call'], map: 'La Gruta restaurante Teotihuacán' },
-      { t: 'Afternoon', h: 'Back to the Airbnb to rest' },
+      { t: '~4:30 am', h: 'Leave for Teotihuacán' },
+      { img: 'pyr', t: '~6:30 am', h: 'Hot air balloon', s: 'Teotihuacán pyramids', tags: ['reserve', 'access'], map: 'Zona Arqueológica de Teotihuacán' },
+      { img: 'gruta', t: '~9:00 am', h: 'La Gruta', s: 'Breakfast · Restaurant in a cave', map: 'La Gruta restaurante Teotihuacán' },
+      { t: 'Late morning', h: 'Back to the Airbnb to rest' },
       { img: 'vasc', t: 'Late afternoon', h: 'Biblioteca Vasconcelos', s: 'Buenavista', map: 'Biblioteca Vasconcelos Ciudad de México' }
     ] },
   { id: 'day-jan5', date: '2027-01-05', dow: 'Tue', num: '5', pill: 'Jan 5', title: 'Fly home',
@@ -239,11 +257,37 @@ const DAYS = [
     ] }
 ];
 
+/* food: not tied to a day, pick any */
+const FOOD = [
+  { img: 'la89', h: 'La 89', s: 'Birria tacos · Colima 134, Roma Norte', map: 'La 89 Colima 134 Roma Norte Ciudad de México' },
+  { img: 'azulejos', h: 'Casa de los Azulejos', s: 'Sanborns in the tiled house · Madero 4, Centro', map: 'Casa de los Azulejos Sanborns Ciudad de México' },
+  { img: 'snoopy', h: 'Casa Snoopy', s: 'Peanuts café · Av. Nuevo León 247, Condesa', map: 'Casa Snoopy Av. Nuevo León 247 Condesa Ciudad de México' },
+  { img: 'pendulo', h: 'El Péndulo', s: 'Bookstore café · Nuevo León 115, Condesa', map: 'Cafebrería El Péndulo Nuevo León 115 Condesa Ciudad de México' },
+  { img: 'jennys', h: "Jenny's" },
+  { img: 'inmano', h: 'In Mano', s: 'Focaccia sandwiches · Chihuahua 113, Roma Norte', map: 'In Mano Roma Chihuahua 113 Roma Norte Ciudad de México' },
+  { img: 'sede', h: 'Sede', s: 'Coffee', map: 'Sede Café Ciudad de México' },
+  { img: 'buna', h: 'Buna', s: 'Coffee', map: 'Buna café Ciudad de México' },
+  { img: 'elmoro', h: 'El Moro', s: 'Churros · Eje Central 42, Centro', map: 'Churrería El Moro Eje Central Lázaro Cárdenas 42 Centro Histórico Ciudad de México' }
+];
+
 function tagEl(key) { const [c, label] = TAGS[key]; return el('span', { class: 'tag ' + c, text: label }); }
 const photo = (name, cls) => !name ? null : el('img', { class: cls || 'ph', src: 'img/' + name + '.jpg', alt: '', loading: 'lazy', width: '800', height: '500' });
 
 /* today in Mexico City, as YYYY-MM-DD */
 const todayMX = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Mexico_City' }).format(new Date());
+
+function stopCard(s) {
+  return el('li', { class: 'ev' },
+    photo(s.img),
+    el('div', { class: 'body' },
+      s.t ? el('div', { class: 't', text: s.t }) : null,
+      el('h3', { text: s.h }),
+      s.s ? el('p', { class: 'sub', text: s.s }) : null,
+      (s.tags || s.map) ? el('div', { class: 'row' },
+        (s.tags || []).map(tagEl),
+        s.map ? el('a', { class: 'maplink', href: mapUrl(s.map), target: '_blank', rel: 'noopener', text: 'Map' }) : null) : null,
+      s.note ? el('p', { class: 'flag', text: s.note }) : null));
+}
 
 function renderDays() {
   const box = $('#days');
@@ -256,17 +300,11 @@ function renderDays() {
         el('span', { class: 'line' })),
       el('div', {},
         el('div', { class: 'day-title' }, el('h2', { id: day.id + '-h', text: day.title }), isToday ? el('span', { class: 'today-chip', text: 'Today' }) : null),
-        el('ol', { class: 'evs' }, day.stops.map(s => el('li', { class: 'ev' },
-          photo(s.img),
-          el('div', { class: 'body' },
-            s.t ? el('div', { class: 't', text: s.t }) : null,
-            el('h3', { text: s.h }),
-            s.s ? el('p', { class: 'sub', text: s.s }) : null,
-            (s.tags || s.map) ? el('div', { class: 'row' },
-              (s.tags || []).map(tagEl),
-              s.map ? el('a', { class: 'maplink', href: mapUrl(s.map), target: '_blank', rel: 'noopener', text: 'Map' }) : null) : null,
-            s.note ? el('p', { class: 'flag', text: s.note }) : null)))))));
+        el('ol', { class: 'evs' }, day.stops.map(stopCard)))));
   });
+}
+function renderFood() {
+  $('#food-list').append(...FOOD.map(stopCard));
 }
 function renderBook() {
   const rows = [];
@@ -288,14 +326,14 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function renderJump() {
   const nav = $('#jump');
   const items = [...DAYS.map(d => ({ t: d.id, l: d.pill, today: d.date === todayMX })), { gap: true },
-    { t: 'to-book', l: 'To book' }];
+    { t: 'food', l: 'Other food' }, { t: 'to-book', l: 'To book' }];
   items.forEach(i => nav.append(i.gap ? el('span', { class: 'gap' }) :
     el('button', { type: 'button', 'data-target': i.t, class: i.today ? 'today' : '', text: i.l, onclick: () => document.getElementById(i.t)?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }) })));
   const btns = [...nav.querySelectorAll('button')];
   const set = id => btns.forEach(b => { const on = b.dataset.target === id; if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); if (on && nav.scrollWidth > nav.clientWidth) { const x = b.offsetLeft - nav.clientWidth / 2 + b.offsetWidth / 2; nav.scrollTo({ left: x, behavior: 'auto' }); } });
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) set(e.target.id); }, { rootMargin: '-30% 0px -60% 0px' });
-    [...DAYS.map(d => d.id), 'to-book'].forEach(id => { const n = document.getElementById(id); if (n) io.observe(n); });
+    [...DAYS.map(d => d.id), 'food', 'to-book'].forEach(id => { const n = document.getElementById(id); if (n) io.observe(n); });
   }
 }
 function renderCountdown() {
@@ -308,7 +346,7 @@ function renderCountdown() {
   else c.textContent = 'Home again';
 }
 
-renderDays(); renderBook(); renderJump(); renderCountdown();
+renderDays(); renderFood(); renderBook(); renderJump(); renderCountdown();
 })();
 </script>
 </body>
